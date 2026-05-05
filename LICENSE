@@ -20,12 +20,38 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
----
+================================================================
+ADDITIONAL DISCLAIMER · 追加免責事項
+================================================================
 
-ADDITIONAL DISCLAIMER:
+This software is an EDUCATIONAL TRADING SIMULATOR. It does NOT connect
+to any brokerage, does NOT execute real-world trades, and does NOT
+constitute investment advice. Market data displayed via yfinance may
+be delayed, inaccurate, or wrong.
 
-This software is an EDUCATIONAL TRADING SIMULATOR. It does not connect to
-any brokerage, does not execute real-world trades, and does not constitute
-investment advice. Market data displayed via yfinance may be delayed or
-inaccurate. The authors and contributors are not responsible for any
-financial decisions made based on output from this software.
+The authors and contributors of this software accept NO LIABILITY for
+any financial outcome — gain or loss — incurred by any user through
+the use, copying, modification, distribution, or inspiration drawn
+from this software. You assume FULL RESPONSIBILITY for every decision
+you make.
+
+If you choose to act on insights, ideas, signals, or strategies that
+appear in or are produced by this software (including by an AI agent
+operating it), that choice and all resulting consequences are solely
+yours.
+
+----
+
+本ソフトウェアは教育目的の仮想取引シミュレーターです。実在の証券会社
+との接続・現実の売買執行・投資助言の提供は一切行いません。yfinance
+経由で表示される価格データには遅延・不正確・誤りが含まれる可能性が
+あります。
+
+本ソフトウェアの使用・複製・改変・配布、または本ソフトウェアから着
+想を得た行為によって発生する一切の金銭的結果 (利益・損失を問わず) に
+ついて、作者および貢献者は一切の責任を負いません。すべての判断は利用
+者ご自身の責任に基づくものとします。
+
+本ソフトウェア (および本ソフトウェアを操作する AI エージェントを含
+む) によって示された洞察・アイデア・シグナル・戦略に基づいて行動する
+場合、その判断および結果の一切は利用者の自己責任とします。
