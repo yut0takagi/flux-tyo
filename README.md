@@ -21,6 +21,7 @@
 ---
 
 > [!WARNING]
+>
 > ## ⚠️ EDUCATIONAL SIMULATION ONLY · 教育目的のシミュレーションです
 >
 > This software is a **paper-trading simulator**. It does **NOT** connect to any brokerage, does **NOT** execute real-world trades, and does **NOT** constitute investment advice. Market data delivered by yfinance may be delayed, inaccurate, or wrong.
@@ -45,16 +46,18 @@ Claude Code は別ターミナルで起動し、`/trade` 一発で 100 万円の
 
 ## ━━━ Highlights ━━━
 
-| | |
-|---|---|
-| 🎴 **Cockpit HUD** | 画面遷移ゼロ・スクロール無し。深宇宙ダーク + ネオンコーラル/シアンの単一ビュー |
-| 📈 **Custom SVG Charts** | Chart.js も Recharts も使わない、フル自作 SVG ローソク足 (MA5/25/75 + 出来高 + クロスヘア) |
-| 🇯🇵 **132 JP Stocks** | 12 セクター (大型 / 半導 / 新興 / 娯楽 / 商社 / 消費 / 医薬 / 自動車 / 重工 / 運輸 / 不動産 / ETF) |
-| 🤖 **Claude Native** | `CLAUDE.md` で自動コンテキスト、`/trade` `/check` のスラッシュコマンドで起動 |
-| 🚦 **TSE Market Gate** | 前場 9:00–11:30 / 後場 12:30–15:30 JST のみ売買可 (祝日・年末年始は `jpholiday` で自動判定) |
-| 🛡 **Stale-on-Error Cache** | yfinance のレート制限を喰らっても、SQLite に貯めた前回値を返してダッシュボードは死なない |
-| 🎯 **Risk Alerts** | 含み損 / 急騰急落 / 52 週安値接近 / 全体ドローダウン / 現金不足 を自動検出 |
-| 🎨 **No AI Slop** | Inter/Roboto 禁止、Bootstrap 禁止、purple-on-white 禁止。Oxanium + JetBrains Mono + Noto Sans JP |
+
+|                             |                                                                                         |
+| --------------------------- | --------------------------------------------------------------------------------------- |
+| 🎴 **Cockpit HUD**          | 画面遷移ゼロ・スクロール無し。深宇宙ダーク + ネオンコーラル/シアンの単一ビュー                                               |
+| 📈 **Custom SVG Charts**    | Chart.js も Recharts も使わない、フル自作 SVG ローソク足 (MA5/25/75 + 出来高 + クロスヘア)                      |
+| 🇯🇵 **132 JP Stocks**      | 12 セクター (大型 / 半導 / 新興 / 娯楽 / 商社 / 消費 / 医薬 / 自動車 / 重工 / 運輸 / 不動産 / ETF)                  |
+| 🤖 **Claude Native**        | `CLAUDE.md` で自動コンテキスト、`/trade` `/check` のスラッシュコマンドで起動                                   |
+| 🚦 **TSE Market Gate**      | 前場 9:00–11:30 / 後場 12:30–15:30 JST のみ売買可 (祝日・年末年始は `jpholiday` で自動判定)                   |
+| 🛡 **Stale-on-Error Cache** | yfinance のレート制限を喰らっても、SQLite に貯めた前回値を返してダッシュボードは死なない                                    |
+| 🎯 **Risk Alerts**          | 含み損 / 急騰急落 / 52 週安値接近 / 全体ドローダウン / 現金不足 を自動検出                                           |
+| 🎨 **No AI Slop**           | Inter/Roboto 禁止、Bootstrap 禁止、purple-on-white 禁止。Oxanium + JetBrains Mono + Noto Sans JP |
+
 
 ---
 
@@ -85,6 +88,7 @@ open http://localhost:8000
 **Prereq**: [Claude Code](https://claude.com/claude-code) installed.
 
 **In a separate terminal:**
+
 ```bash
 cd flux-tyo
 claude         # auto-loads CLAUDE.md
@@ -92,10 +96,12 @@ claude         # auto-loads CLAUDE.md
 
 **Then:**
 
-| Slash Command | What it does |
-|---|---|
-| `/trade` | フル運用ラウンド: 候補 5〜10 選定 → 3〜5 深掘り → 3〜6 銘柄に分散 buy → 投資仮説とリスクを報告 → **停止** |
-| `/check` | 監視モード: アラート 0 なら 1 行 OK 報告。アラート発火時のみ判断・部分売却 |
+
+| Slash Command | What it does                                                          |
+| ------------- | --------------------------------------------------------------------- |
+| `/trade`      | フル運用ラウンド: 候補 5〜10 選定 → 3〜5 深掘り → 3〜6 銘柄に分散 buy → 投資仮説とリスクを報告 → **停止** |
+| `/check`      | 監視モード: アラート 0 なら 1 行 OK 報告。アラート発火時のみ判断・部分売却                           |
+
 
 Claude is bound by the rules in `CLAUDE.md`:
 
@@ -108,6 +114,7 @@ Claude is bound by the rules in `CLAUDE.md`:
 ベース URL: `http://localhost:8000`
 
 ### 📊 Market Data (read)
+
 ```http
 GET /api/price/{ticker}                  # 直近価格 + 前日比
 GET /api/quote/{ticker}                  # PER/PBR/時価総額/会社概要
@@ -116,6 +123,7 @@ GET /api/news/{ticker}?limit=10          # ニュース見出し
 ```
 
 ### 💼 Portfolio (read)
+
 ```http
 GET /api/portfolio                       # 現金 / 保有銘柄 / 含み損益
 GET /api/transactions?limit=50           # 取引履歴
@@ -124,6 +132,7 @@ GET /api/alerts                          # リスクシグナル
 ```
 
 ### ⚡ Trading (write — 立会時間外は HTTP 400)
+
 ```http
 POST /api/buy   {"ticker":"7203.T","quantity":100,"note":"判断理由..."}
 POST /api/sell  {"ticker":"7203.T","quantity":100,"note":"判断理由..."}
@@ -131,6 +140,7 @@ POST /api/reset                          # ポートフォリオを 100 万円�
 ```
 
 ### 🛠 Ops
+
 ```http
 GET  /api/cache                          # キャッシュ件数 / 最古最新 fetched_at
 POST /api/cache/clear                    # 全キャッシュクリア
@@ -148,24 +158,24 @@ POST /api/snapshot                       # エクイティスナップショッ�
                      └────────┬────────┘
                               │ curl
                               ▼
-┌───────────────────────────────────────────────────────────┐
-│                      FastAPI :8000                        │
-│   ┌──────┐  ┌──────┐  ┌────────┐  ┌────────┐  ┌────────┐  │
+┌────────────────────────────────────────────────────────────┐
+│                      FastAPI :8000                         │
+│   ┌──────┐  ┌──────┐  ┌─────────┐  ┌────────┐  ┌────────┐  │
 │   │trades│  │market│  │portfolio│  │ alerts │  │  cache │  │
-│   └───┬──┘  └──┬───┘  └────┬───┘  └───┬────┘  └────┬───┘  │
-│       │        │           │          │            │      │
-│       ▼        ▼           ▼          ▼            ▼      │
-│   ┌─────────────────────────────────────────────────────┐ │
-│   │               SQLite  (data/sim.db)                 │ │
-│   │   account · holdings · transactions · equity_*      │ │
-│   │   yf_cache  ← persistent yfinance response cache    │ │
-│   └─────────────────────────────────────────────────────┘ │
-│                              ▲                            │
-│                              │ stale-on-error fallback    │
-│                     ┌────────┴───────┐                    │
-│                     │   yfinance     │  (no API key)      │
-│                     └────────────────┘                    │
-└───────────────────────────────────────────────────────────┘
+│   └───┬──┘  └──┬───┘  └────┬────┘  └───┬────┘  └────┬───┘  │
+│       │        │           │           │            │      │
+│       ▼        ▼           ▼           ▼            ▼      │
+│   ┌──────────────────────────────────────────────────────┐ │
+│   │               SQLite  (data/sim.db)                  │ │
+│   │   account · holdings · transactions · equity_*       │ │
+│   │   yf_cache  ← persistent yfinance response cache     │ │
+│   └──────────────────────────────────────────────────────┘ │
+│                              ▲                             │
+│                              │ stale-on-error fallback     │
+│                     ┌────────┴───────┐                     │
+│                     │   yfinance     │  (no API key)       │
+│                     └────────────────┘                     │
+└────────────────────────────────────────────────────────────┘
                               ▲
                               │  /api/* + static
                               │
@@ -179,15 +189,17 @@ POST /api/snapshot                       # エクイティスナップショッ�
 
 ## ━━━ Tech Stack ━━━
 
-| Layer | Choice | Why |
-|---|---|---|
-| API | FastAPI | 型安全 / 自動 OpenAPI / 軽量 |
-| DB | SQLite | ファイル 1 個・運用フリー |
-| Market Data | [yfinance](https://github.com/ranaroussi/yfinance) | API キー不要 |
-| Holiday | [jpholiday](https://github.com/Lalcs/jpholiday) | 祝日・振替休日対応 |
-| Frontend | React 18 + Vite + TypeScript | 標準・速い・型 |
-| Charts | **自作 SVG** | Chart.js を載せると重い・没個性 |
-| Fonts | Oxanium / JetBrains Mono / Noto Sans JP | "AI スロップ" font 撲滅 |
+
+| Layer       | Choice                                             | Why                   |
+| ----------- | -------------------------------------------------- | --------------------- |
+| API         | FastAPI                                            | 型安全 / 自動 OpenAPI / 軽量 |
+| DB          | SQLite                                             | ファイル 1 個・運用フリー        |
+| Market Data | [yfinance](https://github.com/ranaroussi/yfinance) | API キー不要              |
+| Holiday     | [jpholiday](https://github.com/Lalcs/jpholiday)    | 祝日・振替休日対応             |
+| Frontend    | React 18 + Vite + TypeScript                       | 標準・速い・型               |
+| Charts      | **自作 SVG**                                         | Chart.js を載せると重い・没個性  |
+| Fonts       | Oxanium / JetBrains Mono / Noto Sans JP            | "AI スロップ" font 撲滅     |
+
 
 ---
 
